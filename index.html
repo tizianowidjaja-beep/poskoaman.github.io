@@ -2,43 +2,33 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Arsitektur Desain Retro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aduan Bullying Sekolah & Pendidikan.AI</title>
+  
   <style>
     @import url('https://googleapis.com');
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; }
-
     body {
       background-color: #ff6b6b !important; 
       background-image: repeating-linear-gradient(45deg, #ff6b6b, #ff6b6b 20px, #ff8787 20px, #ff8787 40px) !important; 
       min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; position: relative; padding: 40px 20px;
     }
-
     .sparkle { position: absolute; font-size: 40px; z-index: 1; animation: floatEffect 4s ease-in-out infinite alternate; }
     .sparkle-1 { top: 5%; left: 8%; }
     .sparkle-2 { top: 35%; right: 5%; font-size: 50px; animation-delay: 1s; }
     .sparkle-3 { bottom: 5%; left: 5%; animation-delay: 2s; }
-
     @keyframes floatEffect { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-20px) rotate(15deg); } }
     .container { position: relative; z-index: 2; width: 100%; max-width: 520px; }
-
     form {
       background: #ffffff !important; border: 5px solid #000000 !important; border-radius: 32px !important;
       padding: 40px 30px !important; box-shadow: 12px 12px 0px #000000 !important; display: block !important;
     }
-
-    .redeem-card {
-      background: #fffda2 !important; border: 4px solid #000000; border-radius: 24px; padding: 20px; margin-bottom: 25px; box-shadow: 6px 6px 0px #000000;
-    }
+    .redeem-card { background: #fffda2 !important; border: 4px solid #000000; border-radius: 24px; padding: 20px; margin-bottom: 25px; box-shadow: 6px 6px 0px #000000; }
     .redeem-card h3 { font-size: 16px; color: #000000; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
     .redeem-group { display: flex; gap: 8px; }
     .redeem-group input { flex: 1; padding: 10px; border: 3px solid #000000; border-radius: 12px; font-size: 13px; }
     .redeem-group button { background: #b185ff; border: 3px solid #000000; border-radius: 12px; padding: 0 16px; font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0px #000000; }
-
-    .pendidikan-ai-panel {
-      display: none; background: #bceeff !important; border: 4px solid #000000; border-radius: 24px; padding: 20px; margin-bottom: 25px; box-shadow: 6px 6px 0px #000000;
-      animation: fadeIn 0.4s ease-out;
-    }
+    .pendidikan-ai-panel { display: none; background: #bceeff !important; border: 4px solid #000000; border-radius: 24px; padding: 20px; margin-bottom: 25px; box-shadow: 6px 6px 0px #000000; animation: fadeIn 0.4s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
     .pendidikan-header { background: #000000; color: #fffda2; padding: 6px 12px; border-radius: 10px; display: inline-block; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
     .pendidikan-desc { font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 15px; line-height: 1.4; }
@@ -49,42 +39,27 @@
     .chat-input-group { display: flex; gap: 8px; }
     .chat-input-group input { flex: 1; border: 3px solid #000000; border-radius: 12px; padding: 10px; font-size: 13px; }
     .chat-input-group button { background: #38ef7d; border: 3px solid #000000; border-radius: 12px; padding: 0 16px; font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0px #000000; }
-
-    .law-card {
-      background: #ff4747 !important; color: #ffffff !important; border: 4px solid #000000;
-      border-radius: 20px; padding: 20px; margin-bottom: 25px; box-shadow: 5px 5px 0px #000000;
-    }
+    .law-card { background: #ff4747 !important; color: #ffffff !important; border: 4px solid #000000; border-radius: 20px; padding: 20px; margin-bottom: 25px; box-shadow: 5px 5px 0px #000000; }
     .law-card h3 { font-size: 18px; margin-bottom: 10px; background: #000000; color: #ffde4d; display: inline-block; padding: 4px 10px; border-radius: 8px; }
     .law-card p, .law-card ul { font-size: 13px; line-height: 1.5; font-weight: 500; }
     .law-card ul { margin-top: 8px; padding-left: 18px; }
-
     .badge-container { display: flex; gap: 8px; margin-bottom: 16px; }
     .badge { padding: 6px 14px; border-radius: 40px; font-size: 12px; font-weight: 700; border: 3px solid #000000; box-shadow: 3px 3px 0px #000000; }
     .badge-red { background: #ff4747; color: white; }
     .badge-purple { background: #b185ff; color: black; }
-
     h2 { color: #000000; font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
     .subtitle { color: #334155; font-size: 14px; line-height: 1.5; margin-bottom: 30px; }
-
     .input-card { margin-bottom: 24px; padding: 16px; border: 3px solid #000000; border-radius: 24px; box-shadow: 5px 5px 0px #000000; }
     .neon-pink { background: #ffb7b7; }
     .neon-yellow { background: #fffda2; }
     .neon-purple { background: #e2c6ff; }
     .neon-blue { background: #bceeff; }
-
     label { display: block; color: #000000; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
     .required-text { color: #ef4444; font-size: 12px; background: #ffffff; padding: 2px 6px; border-radius: 6px; border: 1px solid #000000; margin-left: 4px; }
-
     input, textarea { width: 100%; background: #ffffff; border: 3px solid #000000; border-radius: 14px; padding: 12px 16px; color: #000000; font-size: 14px; font-weight: 600; }
     textarea { resize: none; }
-
-    button[type="submit"] {
-      width: 100%; background: #38ef7d !important; border: 4px solid #000000 !important; border-radius: 24px !important; padding: 18px !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; box-shadow: 0px 8px 0px #000000 !important; transition: all 0.1s ease;
-    }
-
-    .toast-notification {
-      position: fixed !important; top: -250px !important; right: 20px !important; background: #57cc99 !important; border: 4px solid #000000 !important; border-radius: 20px !important; padding: 16px 20px !important; display: flex !important; align-items: center !important; gap: 14px !important; box-shadow: 6px 6px 0px #000000 !important; z-index: 9999 !important; max-width: 350px !important; width: calc(100% - 40px) !important; transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-    }
+    button[type="submit"] { width: 100%; background: #38ef7d !important; border: 4px solid #000000 !important; border-radius: 24px !important; padding: 18px !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; box-shadow: 0px 8px 0px #000000 !important; transition: all 0.1s ease; }
+    .toast-notification { position: fixed !important; top: -250px !important; right: 20px !important; background: #57cc99 !important; border: 4px solid #000000 !important; border-radius: 20px !important; padding: 16px 20px !important; display: flex !important; align-items: center !important; gap: 14px !important; box-shadow: 6px 6px 0px #000000 !important; z-index: 9999 !important; max-width: 350px !important; width: calc(100% - 40px) !important; transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important; }
     .toast-notification.tampil { top: 20px !important; }
     .toast-icon { font-size: 32px; }
     .toast-content h4 { color: #000000; font-size: 16px; font-weight: 700; margin-bottom: 2px; }
@@ -93,34 +68,18 @@
   </style>
 </head>
 <body>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gerbang Portal Utama</title>
-</head>
-<body>
-  <!-- Ornamen Latar Belakang -->
   <div class="sparkle sparkle-1">✨</div>
   <div class="sparkle sparkle-2">🌈</div>
   <div class="sparkle sparkle-3">⭐</div>
-
   <div class="container">
     <form id="formKekerasan" action="https://formspree.io" method="POST">
-      
-      <!-- KOTAK UNLOCK FITUR BARU -->
       <div id="redeemCard" class="redeem-card">
         <h3>🔑 Unlock Fitur Baru: Pendidikan.AI</h3>
         <div class="redeem-group">
           <input type="text" id="kodeRedeem" placeholder="Masukkan kode redeem di sini...">
-          <button type="button" onclick="window.parent.cekKodeRedeem()">Unlock 🚀</button>
+          <button type="button" onclick="cekKodeRedeem()">Unlock 🚀</button>
         </div>
       </div>
-
-      <!-- INTERFAS OBROLAN PENDIDIKAN.AI -->
       <div id="pendidikanAiPanel" class="pendidikan-ai-panel">
         <div class="pendidikan-header">🎓 Pendidikan.AI Aktif!</div>
         <p class="pendidikan-desc">Asisten dengar anak berbasis psikologi hangat. Tumpahkan keluh kesahmu, Ayah Ibu siap mendengar. 💖</p>
@@ -129,11 +88,9 @@
         </div>
         <div class="chat-input-group">
           <input type="text" id="chatInput" placeholder="Cerita di sini (misal: aku sedih/senang)...">
-          <button type="button" onclick="window.parent.kirimPesanAnak()">Kirim</button>
+          <button type="button" onclick="kirimPesanAnak()">Kirim</button>
         </div>
       </div>
-
-      <!-- INFORMASI DASAR HUKUM PIDANA -->
       <div class="law-card">
         <h3>⚠️ HUKUMAN PIDANA PERUNDUNGAN</h3>
         <p>Berdasarkan <b>Pasal 76C jo. Pasal 80 ayat (1) UU No. 35 Tahun 2014</b>, setiap oknum yang terbukti melakukan kekerasan atau perundungan terhadap anak di sekolah diancam dengan hukuman:</p>
@@ -142,96 +99,66 @@
           <li><b>Denda Material:</b> Maksimal Rp 72.000.000</li>
         </ul>
       </div>
-
       <div class="badge-container">
         <span class="badge badge-red">POSKO DARURAT 🚨</span>
         <span class="badge badge-purple">WAJIB IDENTITAS 📋</span>
       </div>
-      
       <h2>Aduan Bullying Sekolah 🛡️</h2>
       <p class="subtitle">Laporan khusus perundungan oleh oknum guru atau siswa.</p>
-      
-      <!-- KOLOM INPUT DATA PELAPORAN -->
       <div class="input-card neon-pink">
         <label>🏫 Asal Sekolah</label>
         <input type="text" name="Asal Sekolah" required placeholder="Contoh: SMAN 1 Jember">
       </div>
-
       <div class="input-card neon-yellow">
         <label>👤 Nama Lengkap Pelapor <span class="required-text">Wajib Diisi</span></label>
         <input type="text" name="Nama Pelapor" required placeholder="Tulis nama lengkap Anda sesuai absen">
       </div>
-
       <div class="input-card neon-purple">
         <label>🎯 Siapa Pelaku / Oknumnya?</label>
         <input type="text" name="Nama Pelaku" required placeholder="Contoh: Oknum Guru X / Siswa Kelas 12 B">
       </div>
-      
       <div class="input-card neon-blue">
         <label>📝 Cerita Kronologi Kejadian</label>
         <textarea name="Kronologi" rows="4" required placeholder="Ceritakan kronologi secara jelas..."></textarea>
       </div>
-      
       <button type="submit" id="btnSubmit">
         <span>Kirim Laporan Resmi! 🚀</span>
       </button>
     </form>
   </div>
-
-  <!-- NOTIFIKASI TOAST POPUP -->
   <div id="notifToast" class="toast-notification">
     <div class="toast-icon">🎉</div>
     <div class="toast-content">
       <h4>Laporan Terkirim!</h4>
       <p>Data dikunci di folder enkripsi developer. Stay safe! 💖</p>
     </div>
-    <button type="button" onclick="window.parent.tutupNotif()" class="toast-close">✕</button>
+    <button type="button" onclick="tutupNotif()" class="toast-close">✕</button>
   </div>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <title>Pendidikan AI Core Engine</title>
-</head>
-<body>
   <script>
-    // Sistem Penukaran Kode Aktivasi
-    window.cekKodeRedeem = function() {
-      const mainDoc = window.parent.frames[0].document;
-      const kode = mainDoc.getElementById('kodeRedeem').value;
-      
+    function cekKodeRedeem() {
+      const kode = document.getElementById('kodeRedeem').value;
       if (kode === "Murid Bicara Gemilang! ") {
-        mainDoc.getElementById('redeemCard').style.display = 'none';
-        mainDoc.getElementById('pendidikanAiPanel').style.display = 'block';
+        document.getElementById('redeemCard').style.display = 'none';
+        document.getElementById('pendidikanAiPanel').style.display = 'block';
       } else {
         alert("❌ Kode redeem salah atau tidak sesuai format presisi!");
       }
-    };
-
-    // Mesin Respons Analisis Psikologis Anak
-    window.kirimPesanAnak = function() {
-      const mainDoc = window.parent.frames[0].document;
-      const inputEl = mainDoc.getElementById('chatInput');
-      const chatBox = mainDoc.getElementById('chatBox');
+    }
+    function kirimPesanAnak() {
+      const inputEl = document.getElementById('chatInput');
+      const chatBox = document.getElementById('chatBox');
       const text = inputEl.value.trim();
-      
       if (!text) return;
-      
-      const userMsg = mainDoc.createElement('div');
+      const userMsg = document.createElement('div');
       userMsg.className = 'msg msg-user';
       userMsg.innerText = text;
       chatBox.appendChild(userMsg);
-      
       inputEl.value = '';
       chatBox.scrollTop = chatBox.scrollHeight;
-      
       setTimeout(() => {
-        const aiMsg = mainDoc.createElement('div');
+        const aiMsg = document.createElement('div');
         aiMsg.className = 'msg msg-ai';
         const lowerText = text.toLowerCase();
-        
         if (lowerText.includes('sedih') || lowerText.includes('kecewa') || lowerText.includes('takut')) {
           aiMsg.innerText = "Pendidikan.AI: Ayah dan Ibu di sini sayang. Tidak apa-apa merasa sedih atau takut. Cerita saja ya, kami peluk dari sini dan selalu dengarkan kamu. 🥺💖";
         } else if (lowerText.includes('senang') || lowerText.includes('menang') || lowerText.includes('bahagia')) {
@@ -239,64 +166,44 @@
         } else {
           aiMsg.innerText = "Pendidikan.AI: Terima kasih ya sudah mau terbuka dan berbagi cerita dengan kami. Apapun yang terjadi, kamu adalah anak berharga. Kami selalu mendukungmu. ✨";
         }
-        
         chatBox.appendChild(aiMsg);
         chatBox.scrollTop = chatBox.scrollHeight;
       }, 800);
-    };
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <title>Network Formspree handler</title>
-</head>
-<body>
-  <script>
-    window.initNetworkSystem = function() {
-      const mainDoc = window.parent.frames[0].document;
-      
-      mainDoc.getElementById('formKekerasan').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const form = e.target;
-        const formData = new FormData(form);
-        const submitBtn = mainDoc.getElementById('btnSubmit');
-        
-        submitBtn.querySelector('span').innerText = 'Mengunci data rahasiamu... 🔒';
-        submitBtn.style.pointerEvents = 'none';
-        
-        fetch(form.action, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
-        })
-        .then(function(response) {
-          if (response.ok) {
-            const notif = mainDoc.getElementById('notifToast');
-            notif.classList.add('tampil');
-            form.reset(); 
-            setTimeout(function() { window.tutupNotif(); }, 5000);
-          } else {
-            alert('Sistem sibuk, coba kirim ulang.');
-          }
-          submitBtn.querySelector('span').innerText = 'Kirim Laporan Resmi! 🚀';
-          submitBtn.style.pointerEvents = 'auto';
-        })
-        .catch(function(error) {
-          alert('Gangguan jaringan.');
-          submitBtn.querySelector('span').innerText = 'Kirim Laporan Resmi! 🚀';
-          submitBtn.style.pointerEvents = 'auto';
-        });
+    }
+    document.getElementById('chatInput')?.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); kirimPesanAnak(); }
+    });
+    document.getElementById('formKekerasan').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      const submitBtn = document.getElementById('btnSubmit');
+      submitBtn.querySelector('span').innerText = 'Mengunci data rahasiamu... 🔒';
+      submitBtn.style.pointerEvents = 'none';
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(response) {
+        if (response.ok) {
+          const notif = document.getElementById('notifToast');
+          notif.classList.add('tampil');
+          form.reset(); 
+          setTimeout(function() { tutupNotif(); }, 5000);
+        } else {
+          alert('Sistem sibuk, coba kirim ulang.');
+        }
+        submitBtn.querySelector('span').innerText = 'Kirim Laporan Resmi! 🚀';
+        submitBtn.style.pointerEvents = 'auto';
+      })
+      .catch(function(error) {
+        alert('Gangguan jaringan.');
+        submitBtn.querySelector('span').innerText = 'Kirim Laporan Resmi! 🚀';
+        submitBtn.style.pointerEvents = 'auto';
       });
-    };
-
-    window.tutupNotif = function() {
-      const mainDoc = window.parent.frames[0].document;
-      mainDoc.getElementById('notifToast').classList.remove('tampil');
-    };
+    });
+    function tutupNotif() { document.getElementById('notifToast').classList.remove('tampil'); }
   </script>
 </body>
 </html>
