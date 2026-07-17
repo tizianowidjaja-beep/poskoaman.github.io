@@ -3,102 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bunker Rahasia - API Motivasi</title>
+  <title>Bunker Rahasia - API Motivasi 60 Level</title>
   <style>
     @import url('https://googleapis.com');
-    
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; }
     
-    /* BACKGROUND DARK BERTEKSTUR GRUNGE CARBON CYBER */
+    /* BACKGROUND DARK BERTEKSTUR GRUNGE CARBON */
     body {
-      background-color: #08090c !important;
+      background-color: #060709 !important;
       background-image: 
-        radial-gradient(rgba(0, 255, 200, 0.15) 1px, transparent 0),
-        repeating-linear-gradient(45deg, #0d1117 0px, #0d1117 2px, #08090c 2px, #08090c 8px) !important;
+        radial-gradient(rgba(0, 255, 200, 0.12) 1px, transparent 0),
+        repeating-linear-gradient(45deg, #0b0d13 0px, #0b0d13 2px, #060709 2px, #060709 8px) !important;
       background-size: 24px 24px, 16px 16px !important;
-      min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; position: relative; padding: 20px;
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
     }
+    .container { width: 100%; max-width: 460px; }
     
-    .container { position: relative; z-index: 10; width: 100%; max-width: 480px; }
-    
-    /* HALAMAN PENGISIAN KODE (AWAL) */
+    /* MENU KODE REDEEM MISTERIUS */
     .bunker-gate {
-      background: #11121a; border: 4px solid #00ffcc; border-radius: 28px;
-      padding: 40px 25px; box-shadow: 0px 0px 25px rgba(0, 255, 200, 0.4), 10px 10px 0px #000;
-      text-align: center; display: block;
+      background: #10121b; border: 4px solid #00ffcc; border-radius: 28px;
+      padding: 45px 25px; box-shadow: 0px 0px 25px rgba(0, 255, 200, 0.3), 10px 10px 0px #000; text-align: center;
     }
-    .bunker-gate h2 { color: #fff; font-size: 24px; margin-bottom: 20px; letter-spacing: 0.5px; }
-    .bunker-gate input { width: 100%; padding: 14px; background: #08090c; border: 3px solid #ff007f; border-radius: 16px; color: #fff; font-size: 15px; font-weight: 600; text-align: center; margin-bottom: 15px; transition: all 0.3s; }
-    .bunker-gate input:focus { border-color: #00ffcc; box-shadow: 0 0 10px #00ffcc; outline: none; }
-    .bunker-gate button { background: #00ffcc; border: 3px solid #000; border-radius: 16px; padding: 14px; width: 100%; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0px #000; color: #000; }
+    .bunker-gate h2 { color: #fff; font-size: 22px; margin-bottom: 25px; }
+    .bunker-gate input { width: 100%; padding: 15px; background: #060709; border: 3px solid #ff007f; border-radius: 16px; color: #fff; font-size: 14px; font-weight: 600; text-align: center; margin-bottom: 20px; }
+    .bunker-gate button { background: #00ffcc; border: 3px solid #000; border-radius: 16px; padding: 15px; width: 100%; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0px #000; color: #000; }
     
-    /* HALAMAN KHUSUS CATCHY (SETELAH UNLOCK) */
+    /* HUB MOTIVASI JIKA BERHASIL UNLOCK */
     .bunker-dashboard {
-      display: none; background: #11121a; border: 4px solid #ff007f; border-radius: 32px;
-      padding: 30px 22px; box-shadow: 0px 0px 30px rgba(255, 0, 127, 0.4), 12px 12px 0px #000;
-      animation: powerOn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: none; background: #10121b; border: 4px solid #ff007f; border-radius: 32px;
+      padding: 35px 22px; box-shadow: 0px 0px 30px rgba(255, 0, 127, 0.3), 12px 12px 0px #000;
     }
-    @keyframes powerOn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1); } }
-    
     .story-header { text-align: center; margin-bottom: 20px; }
-    .story-header .badge { display: inline-block; background: #ff007f; color: #fff; padding: 4px 14px; border-radius: 40px; font-size: 11px; font-weight: 700; border: 2px solid #000; margin-bottom: 8px; }
-    .story-header h1 { color: #00ffcc; font-size: 28px; text-shadow: 0 0 10px rgba(0,255,200,0.5); }
+    .story-header .badge { display: inline-block; background: #ff007f; color: #fff; padding: 5px 16px; border-radius: 40px; font-size: 11px; font-weight: 700; border: 2px solid #000; margin-bottom: 10px; }
+    .story-header h1 { color: #00ffcc; font-size: 26px; text-shadow: 0 0 10px rgba(0,255,200,0.4); }
     
-    .streak-widget { background: #08090c; border: 3px solid #00ffcc; border-radius: 20px; padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .streak-title { color: #94a3b8; font-size: 13px; font-weight: 600; }
-    .streak-value { color: #fff; font-size: 20px; font-weight: 700; }
+    /* COCOK BANGET DI-STORY IN: GAYA VISUAL STREAK MENYALA NEON */
+    .streak-widget-epic {
+      background: linear-gradient(135deg, #18091a 0%, #060709 100%);
+      border: 4px solid #00ffcc; border-radius: 24px; padding: 25px 20px; text-align: center;
+      margin-bottom: 25px; box-shadow: 0px 0px 20px rgba(0, 255, 200, 0.2), 5px 5px 0px #000;
+      position: relative; overflow: hidden;
+    }
+    .streak-widget-epic::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,255,200,0.05) 0%, transparent 70%); }
+    .epic-title { color: #94a3b8; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .epic-value-glow { color: #fff; font-size: 46px; font-weight: 900; text-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffcc; font-style: italic; letter-spacing: -1px; }
     
-    /* KOTAK QUOTES INSTAGRAMABLE */
-    .quote-display { background: #08090c; border: 3px solid #ff007f; border-radius: 20px; padding: 25px 20px; text-align: center; margin-bottom: 20px; position: relative; min-height: 140px; display: flex; flex-direction: column; justify-content: center; }
-    .quote-text { color: #fff; font-size: 15px; line-height: 1.6; font-weight: 600; }
-    .quote-author { color: #ff007f; font-size: 12px; font-weight: 700; margin-top: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .quote-display { background: #060709; border: 3px solid #ff007f; border-radius: 20px; padding: 30px 20px; text-align: center; margin-bottom: 25px; min-height: 150px; display: flex; flex-direction: column; justify-content: center; box-shadow: inset 0 0 15px rgba(0,0,0,0.6); }
+    .quote-text { color: #fff; font-size: 15px; line-height: 1.6; font-weight: 600; font-style: italic; }
+    .quote-author { color: #ff007f; font-size: 11px; font-weight: 700; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px; }
     
-    .task-status { color: #94a3b8; font-size: 12px; text-align: center; margin-bottom: 12px; font-weight: 600; }
-    .action-group { display: flex; flex-direction: column; gap: 12px; }
-    .btn-action { background: #ff007f; border: 3px solid #000; border-radius: 16px; padding: 14px; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0px #000; width: 100%; transition: all 0.1s; }
-    .btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
-    .btn-action:disabled { background: #2e303f; color: #64748b; border-color: #1f202e; box-shadow: none; cursor: not-allowed; transform: none; }
+    .task-status { color: #94a3b8; font-size: 12px; text-align: center; margin-bottom: 15px; font-weight: 600; }
+    .action-group { display: flex; flex-direction: column; gap: 14px; }
+    .btn-action { background: #ff007f; border: 3px solid #000; border-radius: 16px; padding: 15px; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0px #000; width: 100%; }
+    .btn-action:disabled { background: #242533; color: #4b5563; border-color: #1a1b26; box-shadow: none; cursor: not-allowed; }
     .btn-share { background: #00ffcc; color: #000; }
   </style>
 </head>
 <body>
   <div class="container">
     
-    <!-- HALAMAN LOGIN KODE REDEEM MISTERIUS -->
+    <!-- HALAMAN 1: PENGISIAN KODE REDEEM MISTERIUS -->
     <div id="bunkerGate" class="bunker-gate">
       <h2>🔐 Akses Fitur Rahasia</h2>
       <input type="text" id="kodeRedeem" placeholder="Kode redeem untuk unlock fitur rahasia!">
       <button type="button" onclick="unlockBunker()">Unlock Hub 🚀</button>
     </div>
 
-    <!-- HALAMAN KHUSUS UNTUK DI-STORY IN (CATCHY & NEON) -->
+    <!-- HALAMAN 2: DASHBOARD UTAMA CATCHY INSTAGRAMABLE -->
     <div id="bunkerDashboard" class="bunker-dashboard">
       <div class="story-header">
-        <span class="badge" id="dailyMissionBadge">MISI HARI INI: 0 / 3</span>
-        <h1>STREAK HUB 🔥</h1>
+        <span class="badge" id="dailyMissionBadge">MISI HARI INI: 0 / 5</span>
+        <h1>API MOTIVASI CENTER</h1>
       </div>
       
-      <div class="streak-widget">
-        <span class="streak-title">TOTAL STREAK KAMU</span>
-        <span class="streak-value" id="streakText">🔥 0 HARI</span>
+      <!-- WIDGET JUMLAH STREAK KELAS EPIS / MENYALA NEON -->
+      <div class="streak-widget-epic">
+        <div class="epic-title">⚡ CURRENT GOLDEN STREAK ⚡</div>
+        <div class="epic-value-glow" id="streakText">0 HARI</div>
       </div>
-      
       <div class="quote-display">
-        <p class="quote-text" id="displayQuote">"Klik tombol di bawah untuk membuka paket motivasi mental hari ini."</p>
+        <p class="quote-text" id="displayQuote">"Ketuk tombol di bawah untuk membakar muatan energi mentalmu hari ini."</p>
         <span class="quote-author" id="displayAuthor">API SYSTEM</span>
       </div>
       
-      <div class="task-status" id="cooldownText">Menunggu unlock motivasi...</div>
+      <div class="task-status" id="cooldownText">Menunggu otorisasi...</div>
       
       <div class="action-group">
-        <button type="button" class="btn-action" id="btnUnlockQuote" onclick="bukaMotivasiHarian()">Buka Motivasi Streak (+1) ⚡</button>
-        <button type="button" class="btn-action btn-share" id="btnShareStory" onclick="shareKeStory()">📸 Screenshot & Share Hasil Lu!</button>
+        <button type="button" class="btn-action" id="btnUnlockQuote" onclick="bukaMotivasiHarian()">Klaim Kuota Streak Harian (+1) ⚡</button>
+        <button type="button" class="btn-action btn-share" onclick="shareKeStory()">📸 Screenshot & Jadikan Story!</button>
       </div>
     </div>
-
   </div>
+
   <script>
-    // DATABASE 100 QUOTES PREMIUM DARI TOKOH HEBAT DUNIA
+    // DATABASE MAKSIMAL 60 KATA MUTIARA ORANG HEBAT DUNIA
     const quotesList = [
       { q: "Satu-satunya cara melakukan pekerjaan hebat adalah dengan mencintai apa yang kamu lakukan.", a: "Steve Jobs" },
       { q: "Kesuksesan bukan akhir, kegagalan bukan fatal: keberanian untuk berlanjutlah yang utama.", a: "Winston Churchill" },
@@ -160,57 +158,33 @@
       { q: "Kamu jauh lebih berani dan kuat dari yang kamu bayangkan.", a: "A.A. Milne" },
       { q: "Kreativitas adalah bentuk kecerdasan yang sedang bersenang-senang.", a: "Albert Einstein" },
       { q: "Jika kesempatan tidak mengetuk pintumu, bangunlah sebuah pintu.", a: "Milton Berle" },
-      { q: "Hidup adalah petualangan yang berani atau tidak sama sekali.", a: "Helen Keller" },
-      { q: "Kita adalah apa yang kita lakukan berulang kali. Sukses itu kebiasaan.", a: "Aristoteles" },
-      { q: "Masa lalu tidak memiliki kekuatan apa pun atas momen saat ini.", a: "Eckhart Tolle" },
-      { q: "Mengetahui diri sendiri adalah awal dari segala kebijaksanaan.", a: "Socrates" },
-      { q: "Tidak ada pelaut ulung yang lahir dari laut yang tenang.", a: "Pepatah Afrika" },
-      { q: "Jangan takut berjalan lambat, takutlah jika kamu berdiri diam.", a: "Pepatah Cina" },
-      { q: "Percayalah pada intuisi getaran hatimu, itu tidak pernah bohong.", a: "Oprah Winfrey" },
-      { q: "Pembalasan terbaik adalah dengan memperbaiki dirimu menjadi sukses.", a: "Marcus Aurelius" },
-      { q: "Keberanian adalah mengendalikan ketakutan, bukan menghilangkannya.", a: "Mark Twain" },
-      { q: "Kamu tidak perlu melihat seluruh tangga, cukup ambil langkah pertama.", a: "Martin Luther" },
-      { q: "Tujuan hidup kita adalah untuk menjadi bahagia dan bermanfaat.", a: "Dalai Lama" },
-      { q: "Matahari akan bersinar kembali, badai tidak berlangsung selamanya.", a: "Charles Dickens" },
-      { q: "Jika ingin hasil berbeda, lakukan sesuatu yang belum pernah kamu coba.", a: "Thomas Jefferson" },
-      { q: "Fokuslah pada tempat tujuanmu, bukan pada apa yang kamu takuti.", a: "Tony Robbins" },
-      { q: "Jangan pernah membuat keputusan besar saat emosimu sedang labil.", a: "Imam Ali" },
-      { q: "Satu-satunya orang yang menghalangi kesuksesanmu adalah dirimu sendiri.", a: "Ray Kapoor" },
-      { q: "Kebahagiaan tidak terjadi begitu saja, itu dirancang dari rasa syukur.", a: "Jim Rohn" },
-      { q: "Jadilah agen perubahan yang ingin kamu lihat di dunia ini.", a: "Mahatma Gandhi" },
-      { q: "Kegagalan adalah kesempatan memulai lagi dengan lebih cerdas.", a: "Henry Ford" },
-      { q: "Berpikirlah besar dan abaikan orang yang meremehkan impianmu.", a: "Michael Bloomberg" },
-      { q: "Karakter dibentuk dalam perjuangan menghadapi cobaan hidup.", a: "Helen Keller" },
-      { q: "Waktu terbaik menanam pohon adalah sekarang, bukan nanti.", a: "Pepatah kuno" },
-      { q: "Tetaplah lapar akan ilmu, tetaplah merasa bodoh agar terus belajar.", a: "Steve Jobs" },
-      { q: "Hidupmu adalah kanvasmu, kamulah pelukis tunggal atas nasibmu.", a: "Danny Kaye" },
-      { q: "Gunakan senyumanmu untuk mengubah dunia, jangan biarkan dunia mengubahmu.", a: "Pepatah Timur" },
-      { q: "Tidak ada kata terlambat untuk menjadi apa yang kamu impikan.", a: "George Eliot" },
-      { q: "Tantangan adalah hadiah yang memaksa kita mencari kekuatan baru.", a: "Oprah Winfrey" },
-      { q: "Orang yang memindahkan gunung memulainya dari batu kecil.", a: "Confucius" },
-      { q: "Jangan menghitung hari, jadikan hari-hari itu penuh arti.", a: "Muhammad Ali" },
-      { q: "Di mana ada cinta dan ketulusan, di sana ada keajaiban.", a: "Joan of Arc" },
-      { q: "Lakukan apa yang orang lain malas lakukan, demi masa depanmu.", a: "Jerry Rice" },
-      { q: "Konsistensi harian adalah kunci dari segala keajaiban dunia.", a: "Dwayne Johnson" },
-      { q: "Berani melangkah maju adalah setengah dari kemenangan total.", a: "Alexander" },
-      { q: "Cahaya bintang paling terang muncul di malam yang paling gelap.", a: "Leonardo da Vinci" },
-      { q: "Jangan menyerah sayang, perjuanganmu dinilai oleh masa depanmu.", a: "Developer" },
-      { q: "Tetap membumi saat mendaki tinggi, tetap tangguh saat terjatuh.", a: "Pepatah" },
-      { q: "Ketenangan batin adalah senjata pamungkas melawan stres luar.", a: "Lao Tzu" },
-      { q: "Kamu dilahirkan asli, jangan mati sebagai salinan orang lain.", a: "John Mason" },
-      { q: "Setiap langkah kecil membawamu lebih dekat ke puncak impian.", a: "Edmund Hillary" },
-      { q: "KAMU TELAH MENYELESAIKAN 100 LEVEL KEKUATAN MENTAL SANG JUARA! 🏆🔥", a: "GOD STREAK COMPLETE" }
+      { q: "KAMU TELAH MENYELESAIKAN SELURUH 60 LEVEL KEKUATAN MENTAL CHAMPION! 🏆🔥", a: "GOD STREAK COMPLETE" }
     ];
 
-    // DEFINISI STRUKTUR DATA STATE & LOCK HARIAN (3 MOTIVASI PER HARI UNTUK STREAK)
-    const REQUIREMENT_PER_DAY = 3; 
-    let currentStreak = parseInt(localStorage.getItem('bunkerStreakDays')) || 0;
-    let quotesUnlockedCount = parseInt(localStorage.getItem('totalQuotesUnlocked')) || 0;
-    let dailyClicksToday = parseInt(localStorage.getItem('dailyClicksToday')) || 0;
-    let lastClickDate = localStorage.getItem('lastClickDate') || "";
+    // ATURAN PEMBATASAN UNLOCK: MAKSIMAL 5 KLAIM PER HARI
+    const LIMIT_PER_DAY = 5; 
+    let currentStreak = parseInt(localStorage.getItem('bunkerStreakDays60')) || 0;
+    let quotesUnlockedCount = parseInt(localStorage.getItem('totalQuotesUnlocked60')) || 0;
+    let dailyClicksToday = parseInt(localStorage.getItem('dailyClicksToday60')) || 0;
+    let lastClickDate = localStorage.getItem('lastClickDate60') || "";
 
+    function unlockBunker() {
+      const kode = document.getElementById('kodeRedeem').value.trim();
+      if (kode === "ApI MoTIvaSI") {
+        localStorage.setItem('bunkerUnlocked60', 'true');
+        document.getElementById('bunkerGate').style.display = 'none';
+        document.getElementById('bunkerDashboard').style.display = 'block';
+        resetDailyIfNewDay();
+        updateUI();
+        alert("🔥 AKSES HUB RAHASIA DIBUKA! Nyalakan streak pertamamu.");
+      } else {
+        alert("❌ Kode salah!");
+      }
+    }
+
+    // Auto login jika memori browser mencatat web sudah pernah dibuka kodenya
     window.onload = function() {
-      if (localStorage.getItem('bunkerUnlocked') === 'true') {
+      if (localStorage.getItem('bunkerUnlocked60') === 'true') {
         document.getElementById('bunkerGate').style.display = 'none';
         document.getElementById('bunkerDashboard').style.display = 'block';
         resetDailyIfNewDay();
@@ -218,81 +192,65 @@
       }
     };
 
-    function unlockBunker() {
-      const kode = document.getElementById('kodeRedeem').value;
-      if (kode === "ApI MoTIvaSI") {
-        localStorage.setItem('bunkerUnlocked', 'true');
-        document.getElementById('bunkerGate').style.display = 'none';
-        document.getElementById('bunkerDashboard').style.display = 'block';
-        resetDailyIfNewDay();
-        updateUI();
-        alert("🔥 AKSES RAHASIA DIBUKA! Selamat datang di Hub Streak Motivasi.");
-      } else {
-        alert("❌ Kode salah! Pastikan ketik kodenya pas.");
-      }
-    }
-
     function resetDailyIfNewDay() {
       const hariIni = new Date().toDateString();
       if (lastClickDate !== hariIni) {
         dailyClicksToday = 0;
-        localStorage.setItem('dailyClicksToday', 0);
+        localStorage.setItem('dailyClicksToday60', 0);
       }
     }
 
     function updateUI() {
-      document.getElementById('streakText').innerText = `🔥 ${currentStreak} HARI`;
-      document.getElementById('dailyMissionBadge').innerText = `MISI HARI INI: ${dailyClicksToday} / ${REQUIREMENT_PER_DAY}`;
+      document.getElementById('streakText').innerText = `${currentStreak} HARI`;
+      document.getElementById('dailyMissionBadge').innerText = `MISI HARI INI: ${dailyClicksToday} / ${LIMIT_PER_DAY}`;
       
       if (quotesUnlockedCount > 0) {
-        document.getElementById('displayQuote').innerText = `"${quotesList[quotesUnlockedCount - 1].q}"`;
-        document.getElementById('displayAuthor').innerText = `- ${quotesList[quotesUnlockedCount - 1].a}`;
+        const index = Math.min(quotesUnlockedCount - 1, quotesList.length - 1);
+        document.getElementById('displayQuote').innerText = `"${quotesList[index].q}"`;
+        document.getElementById('displayAuthor').innerText = `- ${quotesList[index].a}`;
       }
 
       const btnUnlock = document.getElementById('btnUnlockQuote');
       const cooldownText = document.getElementById('cooldownText');
 
-      if (dailyClicksToday >= REQUIREMENT_PER_DAY) {
+      if (dailyClicksToday >= LIMIT_PER_DAY) {
         btnUnlock.disabled = true;
-        cooldownText.innerText = "✅ Misi hari ini kelar! Streak aman. Balik lagi besok buat lanjutin streak lu! 🔥";
+        cooldownText.innerText = "🔒 Jatah klaim hari ini (5/5) habis! Balik lagi besok buat lanjutin streak lu! 🔥";
         cooldownText.style.color = "#00ffcc";
       } else {
         btnUnlock.disabled = false;
-        cooldownText.innerText = `Butuh ${REQUIREMENT_PER_DAY - dailyClicksToday} motivasi lagi untuk mengunci streak hari ini.`;
+        cooldownText.innerText = `Kamu punya ${LIMIT_PER_DAY - dailyClicksToday} kuota klaim sisa hari ini.`;
         cooldownText.style.color = "#94a3b8";
       }
       
-      if (quotesUnlockedCount >= 100) {
-        btnUnlock.innerText = "🏆 ALL STREAK COMPLETED!";
+      if (quotesUnlockedCount >= 60) {
+        btnUnlock.innerText = "🏆 ALL STREAK LEVEL COMPLETE!";
         btnUnlock.disabled = true;
       }
     }
 
     function bukaMotivasiHarian() {
       resetDailyIfNewDay();
-      
-      if (dailyClicksToday < REQUIREMENT_PER_DAY && quotesUnlockedCount < 100) {
+      if (dailyClicksToday < LIMIT_PER_DAY && quotesUnlockedCount < 60) {
         dailyClicksToday += 1;
         quotesUnlockedCount += 1;
         const hariIni = new Date().toDateString();
         
-        lastClickDate = hariIni;
-        localStorage.setItem('dailyClicksToday', dailyClicksToday);
-        localStorage.setItem('totalQuotesUnlocked', quotesUnlockedCount);
-        localStorage.setItem('lastClickDate', hariIni);
+        localStorage.setItem('dailyClicksToday60', dailyClicksToday);
+        localStorage.setItem('totalQuotesUnlocked60', quotesUnlockedCount);
+        localStorage.setItem('lastClickDate60', hariIni);
 
-        // Jika misi 3 klik terpenuhi, streak naik +1 hari!
-        if (dailyClicksToday === REQUIREMENT_PER_DAY) {
+        // Menaikkan jumlah total hari streak jika misi 5 klaim penuh
+        if (dailyClicksToday === LIMIT_PER_DAY) {
           currentStreak += 1;
-          localStorage.setItem('bunkerStreakDays', currentStreak);
+          localStorage.setItem('bunkerStreakDays60', currentStreak);
         }
-        
         updateUI();
       }
     }
 
     function shareKeStory() {
-      alert("✨ Cara Viral di IG/TikTok Story:\n1. Ambil screenshot layar handphone kamu saat ini.\n2. Pamerin pencapaian angka Streak Hari kamu ke sosmed.\n3. Kasih teks: 'Cuma yang tau kode rahasia aja yang bisa masuk ke bunker hub ini. Coba tebak!' 🔥🚀");
+      alert("📸 CARA VIRAL DI MEDSOS:\n1. Ambil screenshot layar widget neon 'STREAK HARI' kamu.\n2. Post ke TikTok / IG Story.\n3. Tambahin kalimat pemicu FOMO: 'Gue udah masuk hari ke-" + currentStreak + " di bunker rahasia ini. Cuma yang tau kode kunci khusus aja yang bisa masuk!' 🔥🚀");
     }
   </script>
 </body>
