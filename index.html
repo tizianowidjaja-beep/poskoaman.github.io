@@ -3,319 +3,298 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aduan Bullying Sekolah & Pendidikan.AI</title>
+  <title>Bunker Rahasia - API Motivasi</title>
   <style>
     @import url('https://googleapis.com');
+    
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; }
     
-    /* BACKGROUND DARK BERTEKSTUR GRUNGE/CARBON RETRO */
+    /* BACKGROUND DARK BERTEKSTUR GRUNGE CARBON CYBER */
     body {
-      background-color: #0b0c10 !important; 
+      background-color: #08090c !important;
       background-image: 
-        radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0),
-        repeating-linear-gradient(45deg, #112233 0px, #112233 2px, #0b0c10 2px, #0b0c10 10px) !important;
-      background-size: 20px 20px, 40px 40px !important;
-      min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; position: relative; padding: 40px 20px;
+        radial-gradient(rgba(0, 255, 200, 0.15) 1px, transparent 0),
+        repeating-linear-gradient(45deg, #0d1117 0px, #0d1117 2px, #08090c 2px, #08090c 8px) !important;
+      background-size: 24px 24px, 16px 16px !important;
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; position: relative; padding: 20px;
     }
     
-    .sparkle { position: absolute; font-size: 40px; z-index: 1; opacity: 0.2; animation: floatEffect 4s ease-in-out infinite alternate; }
-    .sparkle-1 { top: 5%; left: 8%; }
-    .sparkle-2 { top: 35%; right: 5%; font-size: 50px; animation-delay: 1s; }
-    .sparkle-3 { bottom: 5%; left: 5%; animation-delay: 2s; }
-    @keyframes floatEffect { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-20px) rotate(15deg); } }
-    .container { position: relative; z-index: 2; width: 100%; max-width: 520px; }
+    .container { position: relative; z-index: 10; width: 100%; max-width: 480px; }
     
-    form {
-      background: #15161e !important; border: 5px solid #00ffcc !important; border-radius: 32px !important;
-      padding: 40px 30px !important; box-shadow: 12px 12px 0px #000000 !important; display: block !important;
+    /* HALAMAN PENGISIAN KODE (AWAL) */
+    .bunker-gate {
+      background: #11121a; border: 4px solid #00ffcc; border-radius: 28px;
+      padding: 40px 25px; box-shadow: 0px 0px 25px rgba(0, 255, 200, 0.4), 10px 10px 0px #000;
+      text-align: center; display: block;
     }
-    .redeem-card { background: #1f2029 !important; border: 4px solid #00ffcc; border-radius: 24px; padding: 20px; margin-bottom: 25px; box-shadow: 6px 6px 0px #000000; }
-    .redeem-card h3 { font-size: 16px; color: #00ffcc; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-    .redeem-group { display: flex; gap: 8px; }
-    .redeem-group input { flex: 1; padding: 10px; border: 3px solid #00ffcc; border-radius: 12px; font-size: 13px; background: #0b0c10; color: #fff; }
-    .redeem-group button { background: #00ffcc; border: 3px solid #000; border-radius: 12px; padding: 0 16px; font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0px #000; color: #000; }
+    .bunker-gate h2 { color: #fff; font-size: 24px; margin-bottom: 20px; letter-spacing: 0.5px; }
+    .bunker-gate input { width: 100%; padding: 14px; background: #08090c; border: 3px solid #ff007f; border-radius: 16px; color: #fff; font-size: 15px; font-weight: 600; text-align: center; margin-bottom: 15px; transition: all 0.3s; }
+    .bunker-gate input:focus { border-color: #00ffcc; box-shadow: 0 0 10px #00ffcc; outline: none; }
+    .bunker-gate button { background: #00ffcc; border: 3px solid #000; border-radius: 16px; padding: 14px; width: 100%; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0px #000; color: #000; }
     
-    /* MODUL BARU: API MOTIVASI STREAK PANEL */
-    .motivation-panel { display: none; background: #1a1c26 !important; border: 4px solid #ff007f; border-radius: 24px; padding: 20px; margin-bottom: 25px; box-shadow: 6px 6px 0px #000000; animation: fadeIn 0.4s ease-out; color: #fff; }
-    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-    .streak-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; background: #00ffcc; color: #000; padding: 8px 14px; border-radius: 12px; font-weight: 700; border: 3px solid #000; }
-    .quote-box { background: #0b0c10; border: 3px solid #ff007f; border-radius: 16px; padding: 18px; min-height: 100px; text-align: center; margin-bottom: 15px; position: relative; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
-    .quote-text { font-size: 14px; font-weight: 600; line-height: 1.5; color: #fff; }
-    .quote-author { font-size: 12px; color: #ff007f; font-weight: 700; margin-top: 10px; display: block; text-transform: uppercase; }
-    .progress-bar-bg { background: #2a2d3d; height: 12px; border-radius: 10px; border: 2px solid #000; overflow: hidden; margin-bottom: 15px; }
-    .progress-bar-fill { background: linear-gradient(90deg, #ff007f, #00ffcc); height: 100%; width: 1%; transition: width 0.3s ease; }
-    .btn-next-streak { background: #ff007f; border: 3px solid #000; border-radius: 14px; padding: 12px; font-weight: 700; width: 100%; cursor: pointer; color: #fff; box-shadow: 4px 4px 0px #000; }
-    .btn-next-streak:disabled { background: #4b4e61; color: #94a3b8; cursor: not-allowed; box-shadow: none; transform: none; }
+    /* HALAMAN KHUSUS CATCHY (SETELAH UNLOCK) */
+    .bunker-dashboard {
+      display: none; background: #11121a; border: 4px solid #ff007f; border-radius: 32px;
+      padding: 30px 22px; box-shadow: 0px 0px 30px rgba(255, 0, 127, 0.4), 12px 12px 0px #000;
+      animation: powerOn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes powerOn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1); } }
     
-    .pendidikan-ai-panel { display: none; background: #1a1c26 !important; border: 4px solid #00ffcc; border-radius: 24px; padding: 20px; margin-bottom: 25px; box-shadow: 6px 6px 0px #000000; }
-    .chat-box { background: #0b0c10; border: 3px solid #00ffcc; border-radius: 16px; padding: 14px; min-height: 100px; max-height: 180px; overflow-y: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .msg { font-size: 13px; line-height: 1.4; padding: 8px 12px; border-radius: 12px; max-width: 85%; border: 2px solid #000; font-weight: 600; }
-    .msg-ai { background: #1f2029; color: #00ffcc; align-self: flex-start; }
-    .msg-user { background: #ff007f; color: #fff; align-self: flex-end; }
-    .chat-input-group { display: flex; gap: 8px; }
-    .chat-input-group input { flex: 1; border: 3px solid #00ffcc; border-radius: 12px; padding: 10px; font-size: 13px; background: #0b0c10; color: #fff; }
-    .chat-input-group button { background: #00ffcc; border: 3px solid #000; border-radius: 12px; padding: 0 16px; font-weight: 700; cursor: pointer; box-shadow: 3px 3px 0px #000; }
-
-    .law-card { background: #ff4747 !important; color: #ffffff !important; border: 4px solid #000000; border-radius: 20px; padding: 20px; margin-bottom: 25px; box-shadow: 5px 5px 0px #000000; }
-    .law-card h3 { font-size: 18px; margin-bottom: 10px; background: #000000; color: #ffde4d; display: inline-block; padding: 4px 10px; border-radius: 8px; }
-    .law-card p, .law-card ul { font-size: 13px; line-height: 1.5; font-weight: 500; }
-    .law-card ul { margin-top: 8px; padding-left: 18px; }
-    .badge-container { display: flex; gap: 8px; margin-bottom: 16px; }
-    .badge { padding: 6px 14px; border-radius: 40px; font-size: 12px; font-weight: 700; border: 3px solid #000000; box-shadow: 3px 3px 0px #000000; }
-    .badge-red { background: #ff4747; color: white; }
-    .badge-purple { background: #b185ff; color: black; }
-    h2 { color: #fff; font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
-    .subtitle { color: #94a3b8; font-size: 14px; line-height: 1.5; margin-bottom: 30px; }
-    .input-card { margin-bottom: 24px; padding: 16px; border: 3px solid #000000; border-radius: 24px; box-shadow: 5px 5px 0px #000000; background: #1f2029; }
-    label { display: block; color: #fff; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-    .required-text { color: #ef4444; font-size: 12px; background: #ffffff; padding: 2px 6px; border-radius: 6px; border: 1px solid #000000; margin-left: 4px; }
-    input, textarea { width: 100%; background: #ffffff; border: 3px solid #000000; border-radius: 14px; padding: 12px 16px; color: #000000; font-size: 14px; font-weight: 600; }
-    textarea { resize: none; }
-    button[type="submit"] { width: 100%; background: #38ef7d !important; border: 4px solid #000000 !important; border-radius: 24px !important; padding: 18px !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; box-shadow: 0px 8px 0px #000000 !important; transition: all 0.1s ease; }
-    .toast-notification { position: fixed !important; top: -250px !important; right: 20px !important; background: #57cc99 !important; border: 4px solid #000000 !important; border-radius: 20px !important; padding: 16px 20px !important; display: flex !important; align-items: center !important; gap: 14px !important; box-shadow: 6px 6px 0px #000000 !important; z-index: 9999 !important; max-width: 350px !important; width: calc(100% - 40px) !important; transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important; }
-    .toast-notification.tampil { top: 20px !important; }
-    .toast-close { background: none; border: none; font-size: 18px; font-weight: 700; cursor: pointer; color: #000000; margin-left: auto; }
+    .story-header { text-align: center; margin-bottom: 20px; }
+    .story-header .badge { display: inline-block; background: #ff007f; color: #fff; padding: 4px 14px; border-radius: 40px; font-size: 11px; font-weight: 700; border: 2px solid #000; margin-bottom: 8px; }
+    .story-header h1 { color: #00ffcc; font-size: 28px; text-shadow: 0 0 10px rgba(0,255,200,0.5); }
+    
+    .streak-widget { background: #08090c; border: 3px solid #00ffcc; border-radius: 20px; padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .streak-title { color: #94a3b8; font-size: 13px; font-weight: 600; }
+    .streak-value { color: #fff; font-size: 20px; font-weight: 700; }
+    
+    /* KOTAK QUOTES INSTAGRAMABLE */
+    .quote-display { background: #08090c; border: 3px solid #ff007f; border-radius: 20px; padding: 25px 20px; text-align: center; margin-bottom: 20px; position: relative; min-height: 140px; display: flex; flex-direction: column; justify-content: center; }
+    .quote-text { color: #fff; font-size: 15px; line-height: 1.6; font-weight: 600; }
+    .quote-author { color: #ff007f; font-size: 12px; font-weight: 700; margin-top: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    
+    .task-status { color: #94a3b8; font-size: 12px; text-align: center; margin-bottom: 12px; font-weight: 600; }
+    .action-group { display: flex; flex-direction: column; gap: 12px; }
+    .btn-action { background: #ff007f; border: 3px solid #000; border-radius: 16px; padding: 14px; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0px #000; width: 100%; transition: all 0.1s; }
+    .btn-action:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+    .btn-action:disabled { background: #2e303f; color: #64748b; border-color: #1f202e; box-shadow: none; cursor: not-allowed; transform: none; }
+    .btn-share { background: #00ffcc; color: #000; }
   </style>
 </head>
 <body>
-  <div class="sparkle sparkle-1">✨</div><div class="sparkle sparkle-2">🌈</div><div class="sparkle sparkle-3">⭐</div>
   <div class="container">
-    <form id="formKekerasan" action="https://formspree.io" method="POST">
+    
+    <!-- HALAMAN LOGIN KODE REDEEM MISTERIUS -->
+    <div id="bunkerGate" class="bunker-gate">
+      <h2>🔐 Akses Fitur Rahasia</h2>
+      <input type="text" id="kodeRedeem" placeholder="Kode redeem untuk unlock fitur rahasia!">
+      <button type="button" onclick="unlockBunker()">Unlock Hub 🚀</button>
+    </div>
+
+    <!-- HALAMAN KHUSUS UNTUK DI-STORY IN (CATCHY & NEON) -->
+    <div id="bunkerDashboard" class="bunker-dashboard">
+      <div class="story-header">
+        <span class="badge" id="dailyMissionBadge">MISI HARI INI: 0 / 3</span>
+        <h1>STREAK HUB 🔥</h1>
+      </div>
       
-      <!-- MODUL REDEEM CODE -->
-      <div id="redeemCard" class="redeem-card">
-        <h3>🔑 Unlock Fitur Baru: API Motivasi & Pendidikan.AI</h3>
-        <div class="redeem-group">
-          <input type="text" id="kodeRedeem" placeholder="Masukkan kode redeem...">
-          <button type="button" onclick="cekKodeRedeem()">Unlock 🚀</button>
-        </div>
+      <div class="streak-widget">
+        <span class="streak-title">TOTAL STREAK KAMU</span>
+        <span class="streak-value" id="streakText">🔥 0 HARI</span>
       </div>
+      
+      <div class="quote-display">
+        <p class="quote-text" id="displayQuote">"Klik tombol di bawah untuk membuka paket motivasi mental hari ini."</p>
+        <span class="quote-author" id="displayAuthor">API SYSTEM</span>
+      </div>
+      
+      <div class="task-status" id="cooldownText">Menunggu unlock motivasi...</div>
+      
+      <div class="action-group">
+        <button type="button" class="btn-action" id="btnUnlockQuote" onclick="bukaMotivasiHarian()">Buka Motivasi Streak (+1) ⚡</button>
+        <button type="button" class="btn-action btn-share" id="btnShareStory" onclick="shareKeStory()">📸 Screenshot & Share Hasil Lu!</button>
+      </div>
+    </div>
 
-      <!-- PANEL API MOTIVASI STREAK -->
-      <div id="motivationPanel" class="motivation-panel">
-        <div class="streak-header">
-          <span>🔥 Streak Progress</span>
-          <span id="streakCount">0 / 100</span>
-        </div>
-        <div class="quote-box">
-          <p class="quote-text" id="quoteText">Masukkan kodemu untuk memulai perjalanan mental juara.</p>
-          <span class="quote-author" id="quoteAuthor">Developer</span>
-        </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progressBar"></div>
-        </div>
-        <button type="button" class="btn-next-streak" id="btnNextStreak" onclick="claimNextStreak()">Klaim API Streak Hari Ini ⚡</button>
-      </div>
-      <!-- PANEL PENDIDIKAN.AI -->
-      <div id="pendidikanAiPanel" class="pendidikan-ai-panel">
-        <div style="background:#00ffcc; color:#000; padding:6px 12px; border-radius:10px; display:inline-block; font-size:14px; font-weight:700; margin-bottom:12px; border:2px solid #000;">🎓 Pendidikan.AI Aktif!</div>
-        <div class="chat-box" id="chatBox">
-          <div class="msg msg-ai">Halo sayang, ada cerita apa hari ini? Ayah dan Ibu di sini siap mendengarkanmu. 😊</div>
-        </div>
-        <div class="chat-input-group">
-          <input type="text" id="chatInput" placeholder="Cerita ke orang tua di sini...">
-          <button type="button" onclick="kirimPesanAnak()">Kirim</button>
-        </div>
-      </div>
-
-      <div class="law-card">
-        <h3>⚠️ HUKUMAN PIDANA PERUNDUNGAN</h3>
-        <p>Berdasarkan <b>Pasal 76C jo. Pasal 80 ayat (1) UU No. 35 Tahun 2014</b>, setiap oknum yang terbukti melakukan kekerasan atau perundungan terhadap anak di sekolah diancam dengan hukuman:</p>
-        <ul><li><b>Pidana Penjara:</b> Maksimal 3 Tahun 6 Bulan</li><li><b>Denda Material:</b> Maksimal Rp 72.000.000</li></ul>
-      </div>
-      <div class="badge-container"><span class="badge badge-red">POSKO DARURAT 🚨</span><span class="badge badge-purple">WAJIB IDENTITAS 📋</span></div>
-      <h2>Aduan Bullying Sekolah 🛡️</h2>
-      <p class="subtitle">Laporan khusus perundungan oleh oknum guru atau siswa.</p>
-      <div class="input-card"><label>🏫 Asal Sekolah</label><input type="text" name="Asal Sekolah" required placeholder="Contoh: SMAN 1 Jember"></div>
-      <div class="input-card"><label>👤 Nama Lengkap Pelapor <span class="required-text">Wajib Diisi</span></label><input type="text" name="Nama Pelapor" required placeholder="Tulis nama lengkap Anda sesuai absen"></div>
-      <div class="input-card"><label>🎯 Siapa Pelaku / Oknumnya?</label><input type="text" name="Nama Pelaku" required placeholder="Contoh: Oknum Guru X / Siswa Kelas 12 B"></div>
-      <div class="input-card"><label>📝 Cerita Kronologi Kejadian</label><textarea name="Kronologi" rows="4" required placeholder="Ceritakan kronologi secara jelas..."></textarea></div>
-      <button type="submit" id="btnSubmit"><span>Kirim Laporan Resmi! 🚀</span></button>
-    </form>
   </div>
-  <div id="notifToast" class="toast-notification"><button type="button" onclick="tutupNotif()" class="toast-close">✕</button></div>
-
   <script>
-    // DATABASE 100 QUOTES ORANG HEBAT DUNIA
-    const quotesDatabase = [
-      { q: "Satu-satunya cara untuk melakukan pekerjaan hebat adalah dengan mencintai apa yang Anda lakukan.", a: "Steve Jobs" },
-      { q: "Kesuksesan bukanlah akhir, kegagalan bukanlah fatal: keberanian untuk melanjutkanlah yang utama.", a: "Winston Churchill" },
-      { q: "Percayalah Anda bisa dan Anda sudah setengah jalan menuju ke sana.", a: "Theodore Roosevelt" },
+    // DATABASE 100 QUOTES PREMIUM DARI TOKOH HEBAT DUNIA
+    const quotesList = [
+      { q: "Satu-satunya cara melakukan pekerjaan hebat adalah dengan mencintai apa yang kamu lakukan.", a: "Steve Jobs" },
+      { q: "Kesuksesan bukan akhir, kegagalan bukan fatal: keberanian untuk berlanjutlah yang utama.", a: "Winston Churchill" },
+      { q: "Percayalah kamu bisa, dan kamu sudah setengah jalan menuju ke sana.", a: "Theodore Roosevelt" },
       { q: "Masa depan adalah milik mereka yang percaya pada keindahan impian mereka.", a: "Eleanor Roosevelt" },
       { q: "Jangan biarkan hari kemarin menyita terlalu banyak hari ini.", a: "Will Rogers" },
-      { q: "Anda kehilangan 100% tembakan yang tidak pernah Anda ambil.", a: "Wayne Gretzky" },
-      { q: "Kesulitan di tengah jalan adalah peluang untuk bertumbuh.", a: "Albert Einstein" },
-      { q: "Cara terbaik untuk memprediksi masa depan adalah dengan menciptakannya.", a: "Peter Drucker" },
-      { q: "Sukses adalah berjalan dari kegagalan ke kegagalan tanpa kehilangan antusiasme.", a: "Winston Churchill" },
-      { q: "Keberanian tidak selalu mengaum. Terkadang itu adalah suara tenang di akhir hari yang berkata, 'Aku akan mencoba lagi besok.'", a: "Mary Anne Radmacher" },
-      { q: "Pendidikan adalah senjata paling mematikan di dunia, karena dengan itu Anda bisa mengubah dunia.", a: "Nelson Mandela" },
+      { q: "Kamu kehilangan 100% peluang yang tidak pernah kamu ambil.", a: "Wayne Gretzky" },
+      { q: "Di tengah kesulitan selalu terdapat kesempatan emas.", a: "Albert Einstein" },
+      { q: "Cara terbaik memprediksi masa depan adalah dengan menciptakannya.", a: "Peter Drucker" },
+      { q: "Sukses adalah berjalan dari kegagalan ke kegagalan tanpa kehilangan semangat.", a: "Winston Churchill" },
+      { q: "Keberanian tidak selalu mengaum. Terkadang itu adalah suara tenang di akhir hari.", a: "Mary Anne" },
+      { q: "Pendidikan adalah senjata paling mematikan, karena mampu mengubah dunia.", a: "Nelson Mandela" },
       { q: "Batasan kita hanyalah apa yang kita bangun di dalam pikiran kita sendiri.", a: "Napoleon Hill" },
-      { q: "Jangan menilai setiap hari dari panen yang Anda petik, tetapi dari benih yang Anda tanam.", a: "Robert Louis Stevenson" },
+      { q: "Jangan menilai hari dari hasil panenmu, tapi dari benih yang kamu tanam.", a: "Robert Louis" },
       { q: "Tindakan adalah kunci dasar untuk semua kesuksesan.", a: "Pablo Picasso" },
-      { q: "Waktu Anda terbatas, jadi jangan sia-siakan dengan menjalani hidup orang lain.", a: "Steve Jobs" },
-      { q: "Ingatlah bahwa kegagalan adalah sebuah peristiwa, bukan identitas diri Anda.", a: "Zig Ziglar" },
-      { q: "Kemenangan terbesar kita bukan karena tidak pernah jatuh, tapi bangkit setiap kali kita jatuh.", a: "Confucius" },
-      { q: "Jika Anda tidak bisa terbang, larilah. Jika tidak bisa lari, berjalanlah. Apapun itu, tetaplah bergerak maju.", a: "Martin Luther King Jr." },
+      { q: "Waktu kita terbatas, jangan sia-siakan dengan hidup menjadi orang lain.", a: "Steve Jobs" },
+      { q: "Ingatlah bahwa kegagalan hanyalah sebuah peristiwa, bukan identitas dirimu.", a: "Zig Ziglar" },
+      { q: "Kemenangan terbesar kita adalah berhasil bangkit setiap kali kita jatuh.", a: "Confucius" },
+      { q: "Jika tidak bisa terbang, larilah. Yang penting tetap bergerak maju.", a: "Martin Luther King" },
       { q: "Apa yang kita capai secara batiniah akan mengubah realitas luar kita.", a: "Plutarch" },
-      { q: "Menjadi dirimu sendiri di dunia yang terus berusaha mengubahmu adalah pencapaian terbesar.", a: "Ralph Waldo Emerson" },
-      { q: "Keberanian adalah kemampuan untuk menghadapi ketakutan, bukan ketiadaan rasa takut.", a: "Nelson Mandela" },
-      { q: "Investasi terbaik yang bisa Anda lakukan adalah investasi pada diri Anda sendiri.", a: "Warren Buffett" },
-      { q: "Kebahagiaan hidup Anda bergantung pada kualitas pikiran Anda.", a: "Marcus Aurelius" },
-      { q: "Jangan kurangi ambisimu, tingkatkan usahamu.", a: "Socrates" },
-      { q: "Energi dan ketekunan menaklukkan segala hal.", a: "Benjamin Franklin" },
-      { q: "Rahasia untuk maju adalah dengan memulai.", a: "Mark Twain" },
-      { q: "Disiplin adalah jembatan antara tujuan dan pencapaian.", a: "Jim Rohn" },
+      { q: "Menjadi dirimu sendiri di dunia yang terus mengubahmu adalah pencapaian terbesar.", a: "Emerson" },
+      { q: "Keberanian adalah kemampuan menghadapi ketakutan, bukan ketiadaannya.", a: "Nelson Mandela" },
+      { q: "Investasi terbaik yang bisa kamu lakukan adalah investasi pada dirimu sendiri.", a: "Warren Buffett" },
+      { q: "Kebahagiaan hidupmu bergantung pada kualitas pikiran sehatmu.", a: "Marcus Aurelius" },
+      { q: "Jangan kurangi ambisimu yang besar, tingkatkan usahamu yang keras.", a: "Socrates" },
+      { q: "Energi dan ketekunan yang konsisten mampu menaklukkan segala hal.", a: "Benjamin Franklin" },
+      { q: "Rahasia mutlak untuk melangkah maju adalah dengan memulai.", a: "Mark Twain" },
+      { q: "Disiplin adalah jembatan penghubung antara tujuan dan pencapaian nyata.", a: "Jim Rohn" },
       { q: "Hanya mereka yang berani gagal besar yang bisa mencapai keberhasilan besar.", a: "Robert F. Kennedy" },
-      { q: "Fokus pada prosesnya, hasil akhir akan mengikutinya.", a: "Bruce Lee" },
-      { q: "Ubah pikiranmu dan kamu akan mengubah duniamu.", a: "Norman Vincent Peale" },
-      { q: "Peluang tidak datang begitu saja, Anda yang menciptakannya.", a: "Chris Grosser" },
-      { q: "Kualitas hidup Anda ditentukan oleh bagaimana Anda merespons badai.", a: "Epictetus" },
-      { q: "Jangan takut melepaskan yang baik untuk mendapatkan yang terbaik.", a: "John D. Rockefeller" },
-      { q: "Keberhasilan adalah jumlah dari usaha-usaha kecil yang diulang hari demi hari.", a: "Robert Collier" },
-      { q: "Tantangan membuat hidup menarik, mengatasinya membuat hidup penuh arti.", a: "Joshua J. Marine" },
-      { q: "Kembangkan gairah untuk belajar. Jika Anda melakukannya, Anda tidak akan pernah berhenti tumbuh.", a: "Anthony J. D'Angelo" },
-      { q: "Satu-satunya batasan untuk pencapaian kita esok hari adalah keraguan kita hari ini.", a: "Franklin D. Roosevelt" },
-      { q: "Ketekunan bisa mengubah kegagalan menjadi pencapaian yang luar biasa.", a: "Matt Biondi" },
-      { q: "Kamu dilahirkan untuk menjadi nyata, bukan untuk menjadi sempurna.", a: "Ralph Waldo Emerson" },
-      { q: "Hidup ini 10% apa yang terjadi pada Anda dan 90% bagaimana Anda meresponsnya.", a: "Charles R. Swindoll" },
-      { q: "Hambatan tidak bisa menghentikanmu. Jika kamu menabrak tembok, cari cara untuk memanjatnya.", a: "Michael Jordan" },
-      { q: "Orang hebat tidak dilahirkan dengan kemudahan, mereka dibentuk melalui badai rasa sakit.", a: "Aristoteles" },
-      { q: "Jangan biarkan suara opini orang lain menenggelamkan suara hatimu sendiri.", a: "Steve Jobs" },
-      { q: "Menangis bukan berarti lemah. Itu tandanya kamu sudah bertahan terlalu lama.", a: "Sigmund Freud" },
-      { q: "Ketika kamu lelah, belajarlah untuk beristirahat, bukan untuk menyerah.", a: "Banksy" },
+      { q: "Fokuslah pada prosesnya, hasil akhir yang indah akan mengikutinya.", a: "Bruce Lee" },
+      { q: "Ubah pikiran negatifmu dan kamu akan mengubah jalan duniamu.", a: "Norman Vincent" },
+      { q: "Peluang besar tidak datang begitu saja, kamulah yang menciptakannya.", a: "Chris Grosser" },
+      { q: "Kualitas hidupmu ditentukan oleh bagaimana caramu merespons badai.", a: "Epictetus" },
+      { q: "Jangan takut melepaskan hal baik untuk mendapatkan hal yang terbaik.", a: "Rockefeller" },
+      { q: "Keberhasilan adalah jumlah usaha kecil yang diulang hari demi hari.", a: "Robert Collier" },
+      { q: "Tantangan membuat hidup menarik, mengatasinya membuat hidup penuh arti.", a: "Joshua Marine" },
+      { q: "Gairah belajar membuat kamu tidak akan pernah berhenti tumbuh.", a: "Anthony D'Angelo" },
+      { q: "Satu-satunya batasan esok hari adalah keraguanmu pada hari ini.", a: "Franklin Roosevelt" },
+      { q: "Ketekunan bisa mengubah kegagalan total menjadi pencapaian luar biasa.", a: "Matt Biondi" },
+      { q: "Kamu dilahirkan untuk menjadi nyata apa adanya, bukan menjadi sempurna.", a: "Ralph Waldo" },
+      { q: "Hidup ini 10% yang terjadi padamu, 90% bagaimana caramu merespons.", a: "Charles Swindoll" },
+      { q: "Hambatan tidak bisa menghentikanmu. Cari cara untuk memanjat dindingnya.", a: "Michael Jordan" },
+      { q: "Orang hebat dibentuk melalui badai rasa sakit, bukan kemudahan.", a: "Aristoteles" },
+      { q: "Jangan biarkan berisiknya opini orang lain menenggelamkan suara hatimu.", a: "Steve Jobs" },
+      { q: "Menangis bukan berarti lemah. Tandanya kamu sudah bertahan sangat lama.", a: "Sigmund Freud" },
+      { q: "Ketika kamu merasa lelah, belajarlah istirahat, bukan menyerah.", a: "Banksy" },
       { q: "Nilai sejati manusia diukur dari bagaimana dia bangkit dari keterpurukan.", a: "Mahatma Gandhi" },
-      { q: "Pikiran kita adalah ladang. Apa yang kita tanam, itu yang akan kita panen.", a: "Earl Nightingale" },
-      { q: "Semua impian kita bisa menjadi kenyataan jika kita memiliki keberanian untuk mengejarnya.", a: "Walt Disney" },
-      { q: "Jangan menunggu waktu yang tepat. Ambil waktu sekarang dan jadikan itu tepat.", a: "George Bernard Shaw" },
+      { q: "Pikiran kita adalah ladang. Apa yang kita tanam, itu yang dipanen.", a: "Earl Nightingale" },
+      { q: "Semua impian bisa nyata jika kita punya keberanian mengejarnya.", a: "Walt Disney" },
+      { q: "Jangan menunggu waktu yang tepat. Ambil waktu sekarang dan jadikan tepat.", a: "George Bernard" },
       { q: "Kunci untuk bangkit adalah menolak menjadi korban dari keadaan.", a: "Maya Angelou" },
       { q: "Jangan biarkan kegelapan di luar memadamkan cahaya di dalam dirimu.", a: "John Lennon" },
-      { q: "Kekuatan sejati muncul ketika kamu memiliki alasan kuat untuk tidak menyerah.", a: "Dalai Lama" },
-      { q: "Setiap hari baru membawa kekuatan dan pemikiran baru.", a: "Eleanor Roosevelt" },
-      { q: "Ubah lukamu menjadi kebijaksanaan masa depan.", a: "Oprah Winfrey" },
-      { q: "Jangan pernah menyesali satu hari pun dalam hidupmu. Hari baik memberimu kebahagiaan, hari buruk memberimu pengalaman.", a: "Socrates" },
-      { q: "Lakukan apa yang kamu bisa, dengan apa yang kamu miliki, di mana pun kamu berada.", a: "Theodore Roosevelt" },
-      { q: "Jika kamu berjalan melewati neraka, teruslah berjalan.", a: "Winston Churchill" },
-      { q: "Kamu jauh lebih berani daripada yang kamu yakini, dan lebih kuat dari yang terlihat.", a: "A.A. Milne" },
-      { q: "Kreativitas adalah kecerdasan yang sedang bersenang-senang.", a: "Albert Einstein" },
-      { q: "Jika kesempatan tidak mengetuk pintu rumahmu, bangunlah sebuah pintu.", a: "Milton Berle" },
-      { q: "Hidup adalah sebuah petualangan yang berani atau tidak sama sekali.", a: "Helen Keller" },
-      { q: "Kita adalah apa yang kita lakukan berulang kali. Keunggulan bukanlah tindakan, melainkan kebiasaan.", a: "Aristoteles" },
-      { q: "Masa lalu tidak memiliki kekuatan atas momen saat ini.", a: "Eckhart Tolle" },
-      { q: "Mengetahui diri sendiri adalah awal dari semua kebijaksanaan.", a: "Socrates" },
+      { q: "Kekuatan sejati muncul saat kamu punya alasan kuat untuk bertahan.", a: "Dalai Lama" },
+      { q: "Setiap hari baru membawa kekuatan baru dan pemikiran baru.", a: "Eleanor Roosevelt" },
+      { q: "Ubah luka masa lalumu menjadi kebijaksanaan masa depan.", a: "Oprah Winfrey" },
+      { q: "Hari baik memberi bahagia, hari buruk memberi petualangan.", a: "Socrates" },
+      { q: "Lakukan apa yang kamu bisa, dengan apa yang kamu punya sekarang.", a: "Theodore Roosevelt" },
+      { q: "Jika kamu sedang berjalan melewati neraka, tetaplah terus berjalan.", a: "Winston Churchill" },
+      { q: "Kamu jauh lebih berani dan kuat dari yang kamu bayangkan.", a: "A.A. Milne" },
+      { q: "Kreativitas adalah bentuk kecerdasan yang sedang bersenang-senang.", a: "Albert Einstein" },
+      { q: "Jika kesempatan tidak mengetuk pintumu, bangunlah sebuah pintu.", a: "Milton Berle" },
+      { q: "Hidup adalah petualangan yang berani atau tidak sama sekali.", a: "Helen Keller" },
+      { q: "Kita adalah apa yang kita lakukan berulang kali. Sukses itu kebiasaan.", a: "Aristoteles" },
+      { q: "Masa lalu tidak memiliki kekuatan apa pun atas momen saat ini.", a: "Eckhart Tolle" },
+      { q: "Mengetahui diri sendiri adalah awal dari segala kebijaksanaan.", a: "Socrates" },
       { q: "Tidak ada pelaut ulung yang lahir dari laut yang tenang.", a: "Pepatah Afrika" },
-      { q: "Jangan takut berjalan lambat, takutlah jika kamu hanya berdiri diam.", a: "Pepatah Cina" },
-      { q: "Percayalah pada getaran hatimu, mereka tidak pernah berbohong.", a: "Oprah Winfrey" },
-      { q: "Pembalasan terbaik adalah dengan memperbaiki diri sendiri menjadi lebih sukses.", a: "Marcus Aurelius" },
-      { q: "Keberanian adalah mengendalikan ketakutanmu, bukan menghilangkannya.", a: "Mark Twain" },
-      { q: "Kamu tidak perlu melihat seluruh anak tangga, cukup ambil langkah pertama.", a: "Martin Luther King Jr." },
+      { q: "Jangan takut berjalan lambat, takutlah jika kamu berdiri diam.", a: "Pepatah Cina" },
+      { q: "Percayalah pada intuisi getaran hatimu, itu tidak pernah bohong.", a: "Oprah Winfrey" },
+      { q: "Pembalasan terbaik adalah dengan memperbaiki dirimu menjadi sukses.", a: "Marcus Aurelius" },
+      { q: "Keberanian adalah mengendalikan ketakutan, bukan menghilangkannya.", a: "Mark Twain" },
+      { q: "Kamu tidak perlu melihat seluruh tangga, cukup ambil langkah pertama.", a: "Martin Luther" },
       { q: "Tujuan hidup kita adalah untuk menjadi bahagia dan bermanfaat.", a: "Dalai Lama" },
-      { q: "Matahari akan bersinar kembali, badai tidak akan berlangsung selamanya.", a: "Charles Dickens" },
-      { q: "Jika kamu menginginkan sesuatu yang belum pernah kamu miliki, lakukan sesuatu yang belum pernah kamu lakukan.", a: "Thomas Jefferson" },
-      { q: "Fokuslah pada tempat yang ingin kamu tuju, bukan pada apa yang kamu takuti.", a: "Tony Robbins" },
-      { q: "Jangan pernah membuat keputusan saat kamu sedang marah atau sedih.", a: "Imam Ali" },
+      { q: "Matahari akan bersinar kembali, badai tidak berlangsung selamanya.", a: "Charles Dickens" },
+      { q: "Jika ingin hasil berbeda, lakukan sesuatu yang belum pernah kamu coba.", a: "Thomas Jefferson" },
+      { q: "Fokuslah pada tempat tujuanmu, bukan pada apa yang kamu takuti.", a: "Tony Robbins" },
+      { q: "Jangan pernah membuat keputusan besar saat emosimu sedang labil.", a: "Imam Ali" },
       { q: "Satu-satunya orang yang menghalangi kesuksesanmu adalah dirimu sendiri.", a: "Ray Kapoor" },
       { q: "Kebahagiaan tidak terjadi begitu saja, itu dirancang dari rasa syukur.", a: "Jim Rohn" },
-      { q: "Jadilah perubahan yang ingin kamu lihat di dunia ini.", a: "Mahatma Gandhi" },
-      { q: "Kegagalan adalah kesempatan untuk memulai lagi dengan lebih cerdas.", a: "Henry Ford" },
-      { q: "Berpikirlah besar dan jangan dengarkan orang yang meremehkan impianmu.", a: "Michael Bloomberg" },
-      { q: "Karakter dibentuk dalam keheningan dan perjuangan menghadapi cobaan hidup.", a: "Helen Keller" },
-      { q: "Waktu terbaik untuk menanam pohon adalah 20 tahun lalu. Waktu terbaik kedua adalah sekarang.", a: "Pepatah" },
+      { q: "Jadilah agen perubahan yang ingin kamu lihat di dunia ini.", a: "Mahatma Gandhi" },
+      { q: "Kegagalan adalah kesempatan memulai lagi dengan lebih cerdas.", a: "Henry Ford" },
+      { q: "Berpikirlah besar dan abaikan orang yang meremehkan impianmu.", a: "Michael Bloomberg" },
+      { q: "Karakter dibentuk dalam perjuangan menghadapi cobaan hidup.", a: "Helen Keller" },
+      { q: "Waktu terbaik menanam pohon adalah sekarang, bukan nanti.", a: "Pepatah kuno" },
       { q: "Tetaplah lapar akan ilmu, tetaplah merasa bodoh agar terus belajar.", a: "Steve Jobs" },
-      { q: "Hidupmu adalah kanvasmu, kamulah pelukis tunggalnya.", a: "Danny Kaye" },
-      { q: "Gunakan senyumanmu untuk mengubah dunia, jangan biarkan dunia mengubah senyumanmu.", a: "Chinese Proverb" },
+      { q: "Hidupmu adalah kanvasmu, kamulah pelukis tunggal atas nasibmu.", a: "Danny Kaye" },
+      { q: "Gunakan senyumanmu untuk mengubah dunia, jangan biarkan dunia mengubahmu.", a: "Pepatah Timur" },
       { q: "Tidak ada kata terlambat untuk menjadi apa yang kamu impikan.", a: "George Eliot" },
-      { q: "Tantangan adalah hadiah yang memaksa kita mencari pusat gravitasi baru.", a: "Oprah Winfrey" },
-      { q: "Orang yang memindahkan gunung memulainya dengan memindahkan batu-batu kecil.", a: "Confucius" },
-      { q: "Jangan menghitung hari, jadikan hari-hari itu berharga.", a: "Muhammad Ali" },
+      { q: "Tantangan adalah hadiah yang memaksa kita mencari kekuatan baru.", a: "Oprah Winfrey" },
+      { q: "Orang yang memindahkan gunung memulainya dari batu kecil.", a: "Confucius" },
+      { q: "Jangan menghitung hari, jadikan hari-hari itu penuh arti.", a: "Muhammad Ali" },
       { q: "Di mana ada cinta dan ketulusan, di sana ada keajaiban.", a: "Joan of Arc" },
-      { q: "Lakukan hari ini apa yang orang lain malas lakukan, agar besok kamu bisa mencapai apa yang orang lain tidak bisa capai.", a: "Jerry Rice" },
-      { q: "Konsistensi adalah kunci dari segala keajaiban dunia.", a: "Dwayne Johnson" },
-      { q: "Berani melangkah adalah setengah dari kemenangan total.", a: "Alexander The Great" },
+      { q: "Lakukan apa yang orang lain malas lakukan, demi masa depanmu.", a: "Jerry Rice" },
+      { q: "Konsistensi harian adalah kunci dari segala keajaiban dunia.", a: "Dwayne Johnson" },
+      { q: "Berani melangkah maju adalah setengah dari kemenangan total.", a: "Alexander" },
       { q: "Cahaya bintang paling terang muncul di malam yang paling gelap.", a: "Leonardo da Vinci" },
       { q: "Jangan menyerah sayang, perjuanganmu dinilai oleh masa depanmu.", a: "Developer" },
-      { q: "Tetap membumi saat mendaki tinggi, tetap tangguh saat jatuh ke bumi.", a: "Pepatah Jawa" },
+      { q: "Tetap membumi saat mendaki tinggi, tetap tangguh saat terjatuh.", a: "Pepatah" },
       { q: "Ketenangan batin adalah senjata pamungkas melawan stres luar.", a: "Lao Tzu" },
       { q: "Kamu dilahirkan asli, jangan mati sebagai salinan orang lain.", a: "John Mason" },
       { q: "Setiap langkah kecil membawamu lebih dekat ke puncak impian.", a: "Edmund Hillary" },
-      { q: "Selamat! Kamu telah menyelesaikan 100 level kekuatan mental juara dunia! Share pencapaian gokil ini ke medsos lu! 🔥🏆", a: "MASTER STREAK COMPLETE" }
+      { q: "KAMU TELAH MENYELESAIKAN 100 LEVEL KEKUATAN MENTAL SANG JUARA! 🏆🔥", a: "GOD STREAK COMPLETE" }
     ];
 
-    // SISTEM SAVE PROGRESS STREAK (LOCALSTORAGE MEMORY)
-    let currentStreak = parseInt(localStorage.getItem('userStreakProgress')) || 0;
-    let isUnlocked = localStorage.getItem('apiMotivasiUnlocked') === 'true';
+    // DEFINISI STRUKTUR DATA STATE & LOCK HARIAN (3 MOTIVASI PER HARI UNTUK STREAK)
+    const REQUIREMENT_PER_DAY = 3; 
+    let currentStreak = parseInt(localStorage.getItem('bunkerStreakDays')) || 0;
+    let quotesUnlockedCount = parseInt(localStorage.getItem('totalQuotesUnlocked')) || 0;
+    let dailyClicksToday = parseInt(localStorage.getItem('dailyClicksToday')) || 0;
+    let lastClickDate = localStorage.getItem('lastClickDate') || "";
 
     window.onload = function() {
-      if (isUnlocked) {
-        document.getElementById('redeemCard').style.display = 'none';
-        document.getElementById('motivationPanel').style.display = 'block';
-        updateStreakUI();
+      if (localStorage.getItem('bunkerUnlocked') === 'true') {
+        document.getElementById('bunkerGate').style.display = 'none';
+        document.getElementById('bunkerDashboard').style.display = 'block';
+        resetDailyIfNewDay();
+        updateUI();
       }
     };
 
-    function cekKodeRedeem() {
+    function unlockBunker() {
       const kode = document.getElementById('kodeRedeem').value;
-      if (kode === "Murid Bicara Gemilang! ") {
-        document.getElementById('redeemCard').style.display = 'none';
-        document.getElementById('pendidikanAiPanel').style.display = 'block';
-      } 
-      // KODE REDEEM BARU TREN API MOTIVASI
-      else if (kode === "ApI MoTIvaSI") {
-        localStorage.setItem('apiMotivasiUnlocked', 'true');
-        document.getElementById('redeemCard').style.display = 'none';
-        document.getElementById('motivationPanel').style.display = 'block';
-        updateStreakUI();
-        alert("🔥 API MOTIVASI AKTIF! Memulai progress pencarian 100 Karakter Hebat.");
+      if (kode === "ApI MoTIvaSI") {
+        localStorage.setItem('bunkerUnlocked', 'true');
+        document.getElementById('bunkerGate').style.display = 'none';
+        document.getElementById('bunkerDashboard').style.display = 'block';
+        resetDailyIfNewDay();
+        updateUI();
+        alert("🔥 AKSES RAHASIA DIBUKA! Selamat datang di Hub Streak Motivasi.");
       } else {
-        alert("❌ Kode redeem salah atau tidak sesuai!");
+        alert("❌ Kode salah! Pastikan ketik kodenya pas.");
       }
     }
 
-    function updateStreakUI() {
-      document.getElementById('streakCount').innerText = `${currentStreak} / 100`;
-      document.getElementById('quoteText').innerText = `"${quotesDatabase[currentStreak].q}"`;
-      document.getElementById('quoteAuthor').innerText = `- ${quotesDatabase[currentStreak].a}`;
+    function resetDailyIfNewDay() {
+      const hariIni = new Date().toDateString();
+      if (lastClickDate !== hariIni) {
+        dailyClicksToday = 0;
+        localStorage.setItem('dailyClicksToday', 0);
+      }
+    }
+
+    function updateUI() {
+      document.getElementById('streakText').innerText = `🔥 ${currentStreak} HARI`;
+      document.getElementById('dailyMissionBadge').innerText = `MISI HARI INI: ${dailyClicksToday} / ${REQUIREMENT_PER_DAY}`;
       
-      // Hitung Bar Progress %
-      const progressPercent = Math.max(1, (currentStreak / 100) * 100);
-      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+      if (quotesUnlockedCount > 0) {
+        document.getElementById('displayQuote').innerText = `"${quotesList[quotesUnlockedCount - 1].q}"`;
+        document.getElementById('displayAuthor').innerText = `- ${quotesList[quotesUnlockedCount - 1].a}`;
+      }
 
-      if (currentStreak >= 100) {
-        document.getElementById('btnNextStreak').innerText = "🏆 KAMU ADALAH JUARA SEJATI!";
-        document.getElementById('btnNextStreak').disabled = true;
+      const btnUnlock = document.getElementById('btnUnlockQuote');
+      const cooldownText = document.getElementById('cooldownText');
+
+      if (dailyClicksToday >= REQUIREMENT_PER_DAY) {
+        btnUnlock.disabled = true;
+        cooldownText.innerText = "✅ Misi hari ini kelar! Streak aman. Balik lagi besok buat lanjutin streak lu! 🔥";
+        cooldownText.style.color = "#00ffcc";
+      } else {
+        btnUnlock.disabled = false;
+        cooldownText.innerText = `Butuh ${REQUIREMENT_PER_DAY - dailyClicksToday} motivasi lagi untuk mengunci streak hari ini.`;
+        cooldownText.style.color = "#94a3b8";
+      }
+      
+      if (quotesUnlockedCount >= 100) {
+        btnUnlock.innerText = "🏆 ALL STREAK COMPLETED!";
+        btnUnlock.disabled = true;
       }
     }
 
-    function claimNextStreak() {
-      if (currentStreak < 100) {
-        currentStreak += 1;
-        localStorage.setItem('userStreakProgress', currentStreak); // SAVE PROGRESS OTOMATIS
-        updateStreakUI();
+    function bukaMotivasiHarian() {
+      resetDailyIfNewDay();
+      
+      if (dailyClicksToday < REQUIREMENT_PER_DAY && quotesUnlockedCount < 100) {
+        dailyClicksToday += 1;
+        quotesUnlockedCount += 1;
+        const hariIni = new Date().toDateString();
         
-        // Pemicu Viral untuk Share Progress ke Media Sosial
-        if (currentStreak % 5 === 0 || currentStreak === 100) {
-          alert(`🔥 STREAK BOOM!\nKamu udah berhasil unlock sampai Streak Level ${currentStreak}/100! Screenshot layar dark estetik ini dan pamerin ke Story medsos lu biar temen-temen lu pada FOMO! 🚀`);
+        lastClickDate = hariIni;
+        localStorage.setItem('dailyClicksToday', dailyClicksToday);
+        localStorage.setItem('totalQuotesUnlocked', quotesUnlockedCount);
+        localStorage.setItem('lastClickDate', hariIni);
+
+        // Jika misi 3 klik terpenuhi, streak naik +1 hari!
+        if (dailyClicksToday === REQUIREMENT_PER_DAY) {
+          currentStreak += 1;
+          localStorage.setItem('bunkerStreakDays', currentStreak);
         }
+        
+        updateUI();
       }
     }
 
-    // LOGIKA SIMPLE PENDIDIKAN.AI (KATA KUNCI EMOSI)
-    function kirimPesanAnak() {
-      const inputEl = document.getElementById('chatInput');
-      const chatBox = document.getElementById('chatBox');
-      const text = inputEl.value.trim();
-      if (!text) return;
-      const userMsg = document.createElement('div'); userMsg.className = 'msg msg-user'; userMsg.innerText = text;
-      chatBox.appendChild(userMsg); inputEl.value = ''; chatBox.scrollTop = chatBox.scrollHeight;
-      setTimeout(() => {
-        const aiMsg = document.createElement('div'); aiMsg.className = 'msg msg-ai';
-        const low = text.toLowerCase();
-        if (low.includes('sedih') || low.includes('kecewa')) { aiMsg.innerText = "Pendidikan.AI: Ayah dan Ibu di sini sayang. Tidak apa-apa merasa sedih, cerita saja ya nak."; }
-        else if (low.includes('senang') || low.includes('menang')) { aiMsg.innerText = "Pendidikan.AI: Wah hebat banget anakku! Kami bangga sekali."; }
-        else { aiMsg.innerText = "Pendidikan.AI: Terima kasih ya nak sudah berbagi cerita dengan kami. Kami selalu mendukungmu."; }
-        chatBox.appendChild(aiMsg); chatBox.scrollTop = chatBox.scrollHeight;
-      }, 700);
+    function shareKeStory() {
+      alert("✨ Cara Viral di IG/TikTok Story:\n1. Ambil screenshot layar handphone kamu saat ini.\n2. Pamerin pencapaian angka Streak Hari kamu ke sosmed.\n3. Kasih teks: 'Cuma yang tau kode rahasia aja yang bisa masuk ke bunker hub ini. Coba tebak!' 🔥🚀");
     }
-    function tutupNotif() {}
   </script>
 </body>
 </html>
+
